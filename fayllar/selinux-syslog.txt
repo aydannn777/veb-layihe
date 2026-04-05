@@ -1,0 +1,89 @@
+Selinux sistemin terkibi seqmentlere bolur.Proseslerin bir birne girisinin qarsisini alir.Sistemi bir birnden izolyasiya olunmus seqment;ere ayirir.Tutaqki hacker apacheni sindir girdi selinux icaze vermirki meselen /etv/shadowa ve ya basqa fayllara girisin qarsisini alir
+s
+Selinux karnelde calisir
+Selinuxsun idare prinsipi MAC(Mandtory Acces Control),Amma sistemin default idareetme sistemi DAC dir.
+
+Selinux policyler esasinda calisir
+Selinuxsun 3 novu var
+1.Permissive-Her seyi gorur loglayir ama hec ne etmir.Tehlukesizlik kamereasi kimi
+2.Enforcing-Her sey gorur hem de blocklanir
+3.disable
+
+AppArmor=Selinux her ikisi mac mexanizmasiyla calisir ve sistemi seqmentlere bolur
+Ubuntu ,Fedora-appArmor
+Centoes redhat-selinux
+
+
+ADVANCED AUDIT LOGGING
+advanced audit loging odurki sistemde ne qeder user vardirsa hansinin ne is gorduyunu bilim.
+Bunun ucun auditd paketi yuklenmelidir.Yeni yujklenen auditd servisi her bir commandi yadada saxlamair.Bunu config faylinda deyisdirmeliyk.
+
+
+SHADOW faylinin oxunmasi
+Bunun ucun root yetkisi lazimdir.
+Prol haslanmis sekilde saxlanilir.
+HASH nediraa?
+Bir faylin butunluyunun gostericisidir.
+HASH alqoritmalari MD4,MD5,SHA1,SHA2,SHA3,SHA128 ves
+Saltlamaq->2 eeyni parollu userin hasi ni ferqli edir\
+
+SUDOERS FAYLI
+sudo yetkisinden isitifade etmeyimiz ucun olan fayldir
+visudo sudoers faylini deyismek ucun olan fayldir
+x bir useri admin ve ya sudo qrubuna elave etsem yetki artir
+
+
+
+
+
+
+
+
+SYSLOG-protokoldur.514 port
+Loglorin gonderilmesinden sorumlu olan protokoldur.Firewallin,ROUTER,Acces pointin loglarini x bir servere yadda saxlamaq ucun gonderir
+
+syslog ve rsyslog(rocket)
+
+ayslog ancaq udp ile
+rsyslog hem udp hem tcp hemde ssltls ile calisir
+syslog daha leng rsylog daha suretlidir
+
+rysylog daha elasticdir -istediyimiz kimi editleye bilirik
+
+/rtc/rsylog.conf
+*.* @ip
+bir @ udp ile iki @ tcp il loglari main serverden backup servere gonderir     ->bunlari main serverde edirik
+
+
+backup serverde ise sadecee dinlemeliyik  config faylindan udp ile gonderdiyimiz ucun udp ni activlesdirmeliyik
+
+deyisikliyin teqtbiqi ucun restart edilir
+
+Min server ve backup serverin loglari qarisir ferli qovluq yaradaraq main serverden gelen loglari ara yonlendirmeliyem
+
+
+
+FIREWALLS-hem hardware hem softvare ola biler.Sebekeni sistemi hucumlardannizinsiz girislerden qoruyur blocklayir.
+Firewalllar rules esasinda calisir
+Ubuntu Debian kimi sistemlerde ufw firewalls
+CentOs redhat fedora ve s distrolarda firewalld dir
+
+ufw allow 22/tcp -bu bir ruledir
+
+
+
+
+journald -loglama sistemidir
+Loglari BINARY formatda loglayir .Syslogdan buna gorede daha suretlidir.Loglari aciq metn halinda oxuya bilmirem\
+Journald oxumaq ucun JOURNALCTL den istifade olunur
+Sysloq hansi loqlari loglayirsa journald de eynisini edir lakin daha suretli
+
+
+PAM nedir? pluggable authendification modul
+Izinleri tenzimleyir,Sisteme izinsiz girisleri control edir.Girisleri control edib yetkilere izin vermek
+Linux sistemlereinde parol siyaseti PAM a gorennteyin olunur
+
+iki pam var ferqli seylerdir
+birincisini dedik,ikincisi Priviladge Acces Managment
+
+

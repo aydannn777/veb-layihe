@@ -1,0 +1,75 @@
+user -> shell-> karnel -> hardware
+shell 2 cur olur:
+1.gui
+2.cli
+shellin meqsedi karnelle user arasinda interfeys yaratmaqdir.Istifadecinin emrlerini karnele gonderir.
+karnel OS nin nuvesidir.Userin bütün isteklerini emal edir hardwarre gonderir.Sistemde resurslarin düzgün paylanmasini temin edir.CPU ,RAM.GPU ves kimi kompenentlerin düzgün calismasini temin edir.Ve proqramlara resusrlarin düzgün paylanmasini temin edir.
+
+page file sysdm.cp advanced hissesinde
+page file virtual ram-Eger menim ramim dolubsa vacib prosesleri normal sekilde islemesini komek edir.Ta ki RAM da yer boşalana qeder.
+
+windowsda tracert = linuxda traceroute windowcda icmp linuxda udp ile isleyir
+
+
+
+ders 2
+
+Linuxda her sey fayllardan ibaretdir./ root folderdir  terkibinde esas sistem komponentleri var.
+DIRECTORY FAYLLARI:
+
+
+ bin-qisayoldur-koku userin terkibinde yerlesir.commandlari ozunde ehtiva edir.Adi user terefinde istifade oluna bilen commmandlar burada yerlesir.
+sbin-systeme aid commandlari ozunde saxlayir.Yetgi gerektiren commandlar root kimi olan ana location user.sbin
+boot -sistemin acilisi ile bagli fayllar burada yerlesir sistemin on yuklemesidir\En birinci bu fayllar açılır.Emeliyyat sistemini rama yukleyir.2cur bootloader var:
+1.grub bootloader-en cox istifade olunandir default gelir
+2.lilo bootloader-
+
+cd-rom- her hansi cd rom taxsam bura dusecekdir
+
+
+dev-device qurgular haqqinda melumatlar.Meselen cpu,disk ,driver,ram ves driverlarin toplandığı folderdir.
+etc=system32- sisteme aid olan esas configurasiya fayylarinda ibaretdir.Meselen bir proqram yukleyirem gelib dusecek  etc faylina veya sistemin oz config faylari
+home- userin homefolderi =windowsda c diski users
+media-systeme mueyyen cihazlar taxilanda.Meselen flashcart nic ve s cihazlar taxiram avtomatik gelir bura dusur
+mnt-eger media ya dusmese manual sekilde bu foldeyin terkibine atiram ve burada istifade edirem
+opt-olada biler olmayada.Eger internetden qiraqda firefox yuxleyiremse burada istifade ede bilerem
+proc-prosesler haqqinda melumat verir.Sistemin cpusu nicin rami diski ve s haqqinda melumat verir .Ne qeder resursun istifade olunduğu haqqinda melumat verir
+root = admistrator root userin homefolderi ayriliqda olmaq sertiyle / tekibinde olur .Home terkibinde olmur
+run-sistem açılandan indiyene qeder ne etmisemse melimatlari verir.Hansi commandan istifade etmisem ves
+servis-servisler haqqinda melumat verir
+
+swap file =pagefile
+sys-sisteme aid olan karnel fayllar burada yerlesir
+tmp- keçici fayllar burada yerlesir.Orjinal faylin uzerinde deyisiklik apariram ve orijinal faylin qorunmasi ucun hemin aciq  zamanda bütün isler tmp faylina yazilir taki men orijinal fayli save edene qeder.Meqsed orijinal fayla zerer gelmemesidir.
+
+WINDOWS sistemde  2 eded temp folderi var: 
+1.Sistemin temp folderi win r tem yazaraq aparir
+2. Userin temp folderi %temp%
+
+
+usr-Sistemde olan x bir proqrami aciramsa buradan açılır.Bin ve sbin folderi esas fayllari burada yerlesir.
+var-loglar,web server,bacup fayllari burada yerlesir
+lib-user/lib-.dll-dynamic link library
+             .so
+Bir den cox proqram eyni anda eyni faydan istifade edirse .dll fayllarinda istifade olunur.Resursun düzgün paylanmasini temin edir.
+
+
+
+Linuxda esas ment redaktorlari:
+vi -faylin terkibine nese yazmaq ucun inser mode ni aktivlesdirmeliyem ctrl+i
+vim 
+nano
+
+
+
+
+Linuxda userin UID si olur
+Groublarin GID si olur
+0-100 e qeder system userlari uid
+100-999 a qeder servis userlarin uid 
+1000-65535 e qeder adi normal userlarin uid
+
+user haqqinda melumat passwd
+parollar shadow 
+görüb haqqinda nelumat görüb faylinda
+

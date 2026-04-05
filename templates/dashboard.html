@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiber Əməliyyat Mərkəzi | Secure Terminal</title>
+    <style>
+        /* CSS HİSSƏSİ */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #020617; color: #f8fafc; overflow-x: hidden; line-height: 1.6; }
+
+        /* Navbar */
+        .navbar {
+            height: 60px; background: #000; border-bottom: 1px solid #1e293b;
+            display: flex; align-items: center; padding: 0 20px;
+            position: fixed; width: 100%; z-index: 1000;
+        }
+        .kataloq-btn {
+            background: #38bdf8; color: #000; border: none; padding: 8px 18px;
+            border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .kataloq-btn:hover { background: #7dd3fc; transform: scale(1.05); }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px; background: #000; position: fixed; top: 60px; left: -260px;
+            height: calc(100vh - 60px); transition: 0.4s ease-in-out; padding: 25px;
+            border-right: 1px solid #1e293b; z-index: 999;
+        }
+        .sidebar.active { left: 0; }
+        .sidebar a { 
+            color: #94a3b8; text-decoration: none; font-size: 15px; 
+            display: block; margin-bottom: 20px; transition: 0.3s; cursor: pointer;
+        }
+        .sidebar a:hover { color: #38bdf8; padding-left: 10px; }
+
+        /* Əsas Kontent */
+        .main-content { padding: 100px 20px; max-width: 1100px; margin: 0 auto; }
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Komanda Kartları */
+        .grid-container { display: flex; gap: 25px; justify-content: center; margin: 40px 0; flex-wrap: wrap; }
+        .team-card {
+            width: 320px; padding: 40px; border-radius: 20px; text-align: center;
+            background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer; transition: 0.4s;
+        }
+        .team-card:hover { 
+            transform: translateY(-12px); 
+            background: rgba(30, 41, 59, 0.7); 
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
+        }
+        .red-main { border-bottom: 5px solid #ef4444; }
+        .blue-main { border-bottom: 5px solid #3b82f6; }
+
+        /* Info Bölməsi */
+        .info-container { 
+            margin-top: 60px; padding: 35px; background: #0f172a; 
+            border-radius: 15px; border: 1px solid #1e293b; 
+        }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 25px; }
+        .info-box { background: #1e293b; padding: 25px; border-radius: 12px; transition: 0.3s; border: 1px solid transparent; }
+        .info-box:hover { border-color: #38bdf8; background: #242f42; }
+        .info-box h3 { color: #38bdf8; margin-bottom: 12px; font-size: 18px; }
+        .info-box p { color: #94a3b8; font-size: 14px; }
+
+        /* Tapşırıqlar Listi */
+        .task-list { background: #111827; border-radius: 12px; border: 1px solid #1e293b; overflow: hidden; }
+        .file-item { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 18px 25px; border-bottom: 1px solid #1e293b; 
+        }
+        .file-item:last-child { border-bottom: none; }
+        .download-btn { 
+            background: #38bdf8; color: #000; text-decoration: none; 
+            padding: 8px 20px; border-radius: 6px; font-weight: bold; 
+            font-size: 13px; transition: 0.3s;
+        }
+        .download-btn:hover { background: #7dd3fc; box-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
+
+        .back-btn { 
+            margin-top: 30px; background: transparent; border: 1px solid #94a3b8; 
+            color: #94a3b8; padding: 10px 20px; cursor: pointer; border-radius: 6px; transition: 0.3s;
+        }
+        .back-btn:hover { background: #94a3b8; color: #000; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <button class="kataloq-btn" onclick="toggleSidebar()">KATALOQ ☰</button>
+        <h3 style="margin-left: 20px; color: #38bdf8; letter-spacing: 1.5px; font-weight: 800;">SECURE TERMINAL</h3>
+    </nav>
+
+    <div class="sidebar" id="mySidebar">
+        <li style="list-style:none; color: #38bdf8; font-weight: bold; margin-bottom: 20px; font-size: 12px; letter-spacing: 1px;">CYBERSECURITY NAV</li>
+        <a onclick="showSection('home-page')">🏠 ANA SƏHİFƏ</a>
+        <a onclick="showSection('red-page')">🔴 RED TEAM</a>
+        <a onclick="showSection('blue-page')">🔵 BLUE TEAM</a>
+        <hr style="border: 0.5px solid #1e293b; margin: 15px 0;">
+        <a onclick="showSection('tasks-page')">📂 TAPŞIRIQLAR (FAYLLAR)</a>
+        <a href="#" style="color: #ef4444; margin-top: 40px;" onclick="location.reload()">🔒 SİSTEMDƏN ÇIXIŞ</a>
+    </div>
+
+    <main class="main-content">
+        
+        <div id="home-page" class="section active">
+            <h1 style="text-align: center; font-size: 32px;">Əməliyyat Sahəsini Seçin</h1>
+            <p style="text-align: center; color: #94a3b8; margin-top: 10px;">Xoş gəlmisiniz, mütəxəssis. İşə başlamaq üçün komandanı seçin.</p>
+
+            <div class="grid-container">
+                <div class="team-card red-main" onclick="showSection('red-page')">
+                    <h1 style="font-size: 60px; margin-bottom: 15px;">🔴</h1>
+                    <h2>RED TEAM</h2>
+                    <p style="color: #94a3b8; font-size: 14px; margin-top: 10px;">Ofensiv Təhlükəsizlik və Eksploytasiya</p>
+                </div>
+                <div class="team-card blue-main" onclick="showSection('blue-page')">
+                    <h1 style="font-size: 60px; margin-bottom: 15px;">🔵</h1>
+                    <h2>BLUE TEAM</h2>
+                    <p style="color: #94a3b8; font-size: 14px; margin-top: 10px;">Defensiv Analiz və İnsident Cavablandırma</p>
+                </div>
+            </div>
+
+            <div class="info-container">
+                <h2 style="color: #38bdf8; margin-bottom: 15px; border-left: 5px solid #38bdf8; padding-left: 15px;">Kiber Təhlükəsizlik: CIA Triad</h2>
+                <p style="color: #94a3b8; font-size: 15px;">Məlumat təhlükəsizliyinin təməli üç əsas prinsip üzərində qurulub:</p>
+                
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h3>🔒 Məxfilik (Confidentiality)</h3>
+                        <p>Məlumatın icazəsiz şəxslərin əlinə keçməməsini təmin edir. Şifrələmə ən vacib alətdir.</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>🛠️ Bütövlük (Integrity)</h3>
+                        <p>Məlumatın ötürülmə zamanı dəyişdirilmədiyini və orijinal qaldığını təmin edir.</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>⚡ Əlçatanlıq (Availability)</h3>
+                        <p>Sistemlərin və xidmətlərin hər zaman istifadəyə hazır olmasını təmin edir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="red-page" class="section">
+            <h1 style="color: #ef4444; border-bottom: 2px solid #ef4444; display: inline-block; padding-bottom: 5px;">RED TEAM OPERATIONS</h1>
+            <p style="margin-top: 30px; font-size: 18px;">Hücum və Sızma Testləri Modulu</p>
+            <div style="background: #1e293b; padding: 25px; border-radius: 12px; margin-top: 20px; border-left: 4px solid #ef4444;">
+                <p>Burada sızma testləri (Penetration Testing), sosial mühəndislik ssenariləri və zəifliklərin aşkarlanması (Vulnerability Assessment) prosesləri idarə olunur.</p>
+            </div>
+            <button class="back-btn" onclick="showSection('home-page')">← Ana Səhifəyə Qayıt</button>
+        </div>
+
+        <div id="blue-page" class="section">
+            <h1 style="color: #3b82f6; border-bottom: 2px solid #3b82f6; display: inline-block; padding-bottom: 5px;">BLUE TEAM DEFENSE</h1>
+            <p style="margin-top: 30px; font-size: 18px;">Müdafiə və Monitorinq Modulu</p>
+            <div style="background: #1e293b; padding: 25px; border-radius: 12px; margin-top: 20px; border-left: 4px solid #3b82f6;">
+                <p>Şəbəkə trafikinin analizi (SOC), loqların monitorinqi (SIEM) və rəqəmsal ekspertiza (Forensics) işləri burada həyata keçirilir.</p>
+            </div>
+            <button class="back-btn" onclick="showSection('home-page')">← Ana Səhifəyə Qayıt</button>
+        </div>
+
+        <div id="tasks-page" class="section">
+            <h1 style="color: #38bdf8;">TAPŞIRIQLAR VƏ RESURSLAR</h1>
+            <p style="margin-bottom: 30px; color: #94a3b8;">Sistemdə mövcud olan Linux və şəbəkə təlimatlarını aşağıdan yükləyin:</p>
+            
+            <div class="task-list">
+                <div class="file-item">
+                    <div>
+                        <span style="display: block; font-weight: bold;">1. Linux Giriş Sənədi</span>
+                        <small style="color: #64748b;">LINUX1,2.txt</small>
+                    </div>
+                    <a href="../fayllar/LINUX1,2.txt" target="_blank" class="download-btn">AÇ / OXU</a>
+                </div>
+                <div class="file-item">
+                    <div>
+                        <span style="display: block; font-weight: bold;">2. Linux Təlimat Kitabçası</span>
+                        <small style="color: #64748b;">linux3-5.txt</small>
+                    </div>
+                    <a href="../fayllar/linux3-5.txt" target="_blank" class="download-btn">AÇ / OXU</a>
+                </div>
+                <div class="file-item">
+                    <div>
+                        <span style="display: block; font-weight: bold;">3. SELinux & Syslog Analizi</span>
+                        <small style="color: #64748b;">selinux-syslog.txt</small>
+                    </div>
+                    <a href="../fayllar/selinux-syslog.txt" target="_blank" class="download-btn">AÇ / OXU</a>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showSection('home-page')">← Geri</button>
+        </div>
+
+    </main>
+
+    <script>
+        // Sidebar-ı açmaq və bağlamaq funksiyası
+        function toggleSidebar() {
+            const sidebar = document.getElementById('mySidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Bölmələr arası keçid funksiyası
+        function showSection(sectionId) {
+            // Bütün bölmələri gizlət
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Seçilən bölməni göstər
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Sidebar-ı bağla (mobil rahatlığı üçün)
+            document.getElementById('mySidebar').classList.remove('active');
+
+            // Ekranı yuxarı sürüşdür
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Sidebar xaricində kliklədikdə bağlansın
+        window.onclick = function(event) {
+            const sidebar = document.getElementById('mySidebar');
+            const btn = document.querySelector('.kataloq-btn');
+            if (event.target !== sidebar && event.target !== btn && sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

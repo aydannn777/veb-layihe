@@ -1,0 +1,107 @@
+linuxlar arasi uzaqdan qosulma.Eyni zamanda Linux windows arasi
+ssh-secure shell login
+pory 22 data dasinmasinda tcp protocolundan istifade edir
+SSH trafiki sifreleyir
+
+SSh ile qosulanda barmaq izi yadda qalir userin homefolderin terkibinde ssh folder terkibinde known host fayli var
+fayl dolanda .old adli yeni fayl yaranir icindekileri old a atir
+ssh -keygen -r ip known faylindan fingetprinti silir
+
+default olaraq ssh ile root a daxil olmaq olmur
+
+RDP -windowslar arasi 3389 rdp gui ile qosulur her ikisi datani transfer eden zama tcp istifade edir
+
+
+
+Linuxda proqramlarin qurulmasi
+Linuxda proqramlarin qurulmasi REPO lardan asilidir.REPOlarda Linux sistemini proqramlari yerlesir repo=depo
+ropo-repostories
+apt ile proqram yukleye bilerem
+apt update-reponu yenileyir.Guncel proqram varsa REPO ya elave edir.
+apt upgrade-yukseltmekdir.Proqramlarin yeni versiyasi varsa yukseldir
+
+
+Linuxda exe formatli fayllari desteklemir .AMMA wine proqrami vasitesiyle dolayi yolla acmaq olar
+
+
+
+Linuxda servisler systemctl ile idare olunur
+
+
+Socket nedir?
+Iki cur socket olr :
+1.fiziki -giris noqtesi-meselen cpunun secketi,yuvasi
+2.virtual-ip+port ->baglanti qurmaq ucun istifade olunur.
+
+netstat commandi arxa planda olan sebeke baglantisini gosterir
+
+
+Her bir prosesin bir id olur ve her bir prosesi bir user idare edir
+
+
+
+
+ELF fayli -Linuxda executable olan(calisdirila bilen) fayllaridir .Ysil rengde olur cfayl command
+
+
+
+
+
+
+linu 5 cloud
+Cloudda her sey nerkezlesdirilmisdir.Data sirketindir yeni merkezin.
+
+cd  /var/log/auth.log burada sisteme kimin giris etdiyini gormeye komek edir
+
+
+
+
+
+WEB SERVER NGINX APACHE
+Linux serverde veb sehife nginx ve apache uzerinde calisir.
+Windovsda ise IIS uzerinde isleyirdi.
+
+
+http nerdir?-Veb sehifeye sorgu gondermek ve veb sehifenin datalarini cekib bize gosterir.Veb sehifeye giris etmek.
+port nomresi 80 dir.Arxa planda tcp calisir.
+HTTP nin metodlari
+1.GET-meselen trenyol yazib axtarmaq yeni datavi mene goster
+2.POST-meselen username password  daxil et yazanda clickleyende post metodu.Bu defe biz data elave edirik
+
+
+HTTP ve HTTPS
+ssl-tls sertifikati-http(secured)-trafik sifrelenmis olur
+Trafikin sifrelenmesi nedir?->ortada olan siqnali trafiki oxunmaz hala getirmekdir.
+HTTPS -443 cu portda calisir
+
+http nin satus kodlari 
+100 den 199 a qeder-informasiya xarakterli
+200 den 299 a qeder -success ugurlu xarakter
+300 den 399 a qeder -yonlendirme(redirect)
+400 den 499 a qeder-client terefinden errorlar
+500+ server terefinden
+
+
+DNS in encrypt olunmus versiyasi
+DNS over TLS-dot
+DNS over SSL-doh443
+
+
+
+	APACHE VE NGINX
+Apachenin .htacces  dayli var.ASpachede olan alt folerleri ozellesdire bilerem.
+Ozellesdirme olan yerde Apache suret ves lazim olan yerde ngonx
+
+
+
+Shared hosting-Men 1 serverin resursunu 5 nefer eyni anda istifade edir.Bunun daxili 1 eded worm dusse.Htacces le ozellesdirilse hersey problem olmaz
+
+dedicated server-her sey 1 nefere mexsus olur.
+
+NGix cox suretli oldugu ucun load balancer rolunu oynayir.yuk dengeleyici eder 100 sorgu gelirse 20 20 paylayir.
+
+
+Apache ve ngni liglari var/apache ve ya nginx e dusur.AUTH.log la oxunusu tamami ile eynidir
+
+User agent nedir-client terefden sehifenin hansi cihaz terefinden acildigi
+
